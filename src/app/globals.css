@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --surface-primary: #f7f5f0;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #efece5;
+  --ink-primary: #151412;
+  --ink-muted: #5c5852;
+  --hairline: #ddd8ce;
+  --accent-primary: #7d1d2b;
+  --accent-hover: #621520;
+  --status-available: #2d6a4f;
+  --status-selected: #7d1d2b;
+  --status-locked: #b07d2b;
+  --status-sold: #d4cfc7;
+}
+
+@theme inline {
+  --color-paper: var(--surface-primary);
+  --color-ivory: var(--surface-elevated);
+  --color-linen: var(--surface-subtle);
+  --color-ink: var(--ink-primary);
+  --color-graphite: var(--ink-muted);
+  --color-rule: var(--hairline);
+  --color-burgundy: var(--accent-primary);
+  --color-burgundy-hover: var(--accent-hover);
+  --color-seat-available: var(--status-available);
+  --color-seat-selected: var(--status-selected);
+  --color-seat-locked: var(--status-locked);
+  --color-seat-sold: var(--status-sold);
+
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--surface-primary);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus indicator (WCAG 2.1 AA 2.4.7 & 1.4.11) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility with focus reveal for skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background: var(--ink-primary);
+  color: var(--surface-elevated);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Form validation: only show after interaction */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #9e2a2b;
+}
+
+/* Native <dialog> modal containment per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(92vw, 42rem);
+  max-height: 90vh;
+  background: var(--surface-elevated);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline);
+  padding: 0;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(21, 20, 18, 0.52);
+}
+
+/* @container responsive CRM table wrapper */
+.skene-table-wrap {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+}
+
+.skene-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.skene-table thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.65rem 0.85rem;
+  white-space: nowrap;
+}
+
+.skene-table tbody td,
+.skene-table tbody th {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+.skene-table tbody tr:last-child td,
+.skene-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+@container (width < 560px) {
+  .skene-table-stack,
+  .skene-table-stack thead,
+  .skene-table-stack tbody,
+  .skene-table-stack tr,
+  .skene-table-stack th,
+  .skene-table-stack td {
+    display: block;
+  }
+
+  .skene-table-stack thead {
+    display: none;
+  }
+
+  .skene-table-stack tbody tr {
+    border-bottom: 2px solid var(--hairline);
+    padding: 0.5rem 0;
+  }
+
+  .skene-table-stack tbody td,
+  .skene-table-stack tbody th {
+    border-bottom: 0;
+    padding: 0.3rem 0.85rem;
+  }
+
+  .skene-table-stack tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
